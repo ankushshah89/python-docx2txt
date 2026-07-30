@@ -16,5 +16,6 @@ setup(
   download_url='https://github.com/ankushshah89/python-docx2txt/tarball/0.9',
   keywords=['python', 'docx', 'text', 'images', 'extract'],
   scripts=scripts,
+  license="MIT",
   classifiers=[],
 )
