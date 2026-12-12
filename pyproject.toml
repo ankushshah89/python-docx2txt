@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docx2txt"
+dynamic = ["version"]
+description = "A pure python-based utility to extract text and images from docx files."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+requires-python = ">=3.9"
+authors = [
+    { name = "Ankush Shah", email = "ankush.shah.nitk@gmail.com" },
+]
+keywords = ["python", "docx", "text", "images", "extract"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Text Processing",
+]
+
+[project.urls]
+Homepage = "https://github.com/ankushshah89/python-docx2txt"
+Repository = "https://github.com/ankushshah89/python-docx2txt"
+Issues = "https://github.com/ankushshah89/python-docx2txt/issues"
+
+[project.scripts]
+docx2txt = "docx2txt.docx2txt:main"
+
+[tool.setuptools.packages.find]
+include = ["docx2txt*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "docx2txt.VERSION" }
