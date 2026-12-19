@@ -69,11 +69,36 @@ def xml2text(xml):
     return text
 
 
+# Decompression-bomb guards (CWE-409 / CWE-400). process() reads whole archive
+# members (document.xml, headers/footers, images) into memory with no limit, so
+# a small .docx whose members are highly compressed can exhaust RAM. Reject such
+# archives from the central directory before reading any member.
+MAX_UNCOMPRESSED_BYTES = 1 << 30   # 1 GiB total across all members
+MAX_COMPRESSION_RATIO = 100        # per-member uncompressed:compressed ceiling
+
+
+def _check_zip_bomb(zipf):
+    total = 0
+    for info in zipf.infolist():
+        if (info.compress_size > 0
+                and info.file_size / info.compress_size > MAX_COMPRESSION_RATIO):
+            raise ValueError(
+                "docx archive member '%s' has an abnormal compression ratio "
+                "(%d:1); refusing to decompress"
+                % (info.filename, info.file_size // info.compress_size))
+        total += info.file_size
+        if total > MAX_UNCOMPRESSED_BYTES:
+            raise ValueError(
+                "docx archive expands to more than %d bytes when decompressed; "
+                "refusing to process" % MAX_UNCOMPRESSED_BYTES)
+
+
 def process(docx, img_dir=None):
     text = u''
 
     # unzip the docx in memory
     zipf = zipfile.ZipFile(docx)
+    _check_zip_bomb(zipf)
     filelist = zipf.namelist()
 
     # get header text
